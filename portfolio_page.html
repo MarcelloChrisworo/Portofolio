@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcello Danielle Chrisworo - Portfolio</title>
+<style>
+  :root{
+    --bg:#0E1A2B;
+    --bg-alt:#132540;
+    --card:#182C4D;
+    --border:rgba(139,197,235,0.18);
+    --text:#EAF3FB;
+    --text-soft:#8FAAC7;
+    --accent:#6EC3EE;
+    --accent-soft:rgba(110,195,238,0.14);
+    --sans:'Helvetica Neue', Arial, sans-serif;
+    --mono:'Courier New', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .layout{
+    display:grid;
+    grid-template-columns:400px 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    padding:64px 48px;
+    display:flex;
+    flex-direction:column;
+    background:var(--bg-alt);
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+  }
+
+
+  .name{
+    font-size:clamp(36px, 4vw, 48px);
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+  }
+  .role{ font-size:18px; font-weight:600; margin-bottom:20px; }
+  .tagline{ font-size:15px; color:var(--text-soft); max-width:32ch; }
+
+  .category-nav{ margin-top:auto; padding-top:48px; }
+  .nav-label{
+    font-size:13px; font-weight:700; letter-spacing:0.08em;
+    color:var(--accent); margin-bottom:16px;
+  }
+  .category-list{ list-style:none; }
+  .category-list li{
+    position:relative;
+    padding:12px 0 12px 32px;
+    font-size:13px; font-weight:600; letter-spacing:0.03em;
+    color:var(--text-soft);
+  }
+  .category-list li::before{
+    content:"";
+    position:absolute; left:0; top:50%; transform:translateY(-50%);
+    width:20px; height:1px;
+    background:var(--text-soft);
+  }
+
+  /* ---------- Small fixed social buttons (bottom-right corner) ---------- */
+  .social-fixed{
+    position:fixed;
+    right:24px; bottom:24px;
+    z-index:50;
+    display:flex;
+    gap:10px;
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    padding:8px;
+    border-radius:999px;
+  }
+  .social-fixed a{
+    width:34px; height:34px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-soft);
+    transition:background .2s ease, color .2s ease;
+  }
+  .social-fixed a:hover{ background:var(--accent-soft); color:var(--accent); }
+  .social-fixed svg{ width:15px; height:15px; }
+
+  /* ---------- Main content ---------- */
+  .content{ padding:64px 56px 100px; }
+  .content h2{ font-size:32px; font-weight:800; margin-bottom:40px; }
+
+  .project-list{ display:flex; flex-direction:column; gap:56px; }
+
+  .project-card{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:32px;
+  }
+
+  .project-thumb{
+    aspect-ratio:16/10;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:linear-gradient(135deg, var(--card), var(--bg-alt));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-soft);
+    font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+    overflow:hidden;
+  }
+  .project-thumb img{ width:100%; height:100%; object-fit:cover; }
+
+  .project-info h3{
+    font-size:20px; font-weight:700;
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:12px;
+  }
+  .project-info h3 a{
+    color:var(--text-soft); font-size:15px;
+    transition:color .2s ease, transform .2s ease;
+    display:inline-block;
+  }
+  .project-info h3 a:hover{ color:var(--accent); transform:translate(2px,-2px); }
+
+  .project-desc{ color:var(--text-soft); font-size:14.5px; max-width:56ch; margin-bottom:18px; }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .tags span{
+    background:var(--accent-soft); color:var(--accent);
+    font-size:12px; font-weight:700;
+    padding:6px 14px; border-radius:6px;
+  }
+
+  @media (max-width:900px){
+    .layout{ grid-template-columns:1fr; }
+    .sidebar{ position:relative; height:auto; padding:40px 28px; }
+    .category-nav{ margin-top:32px; padding-top:0; }
+    .content{ padding:48px 28px 100px; }
+    .project-card{ grid-template-columns:1fr; }
+    .social-fixed{ right:16px; bottom:16px; }
+  }
+
+
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ================= SIDEBAR — edit name / role / tagline ================= -->
+  <aside class="sidebar">
+    <h1 class="name">Marcello Danielle Chrisworo</h1>
+    <p class="tagline">Capable and experienced in project and team management and handling technical system operation and proven through leadership management strategy and system development experience.</p>
+
+    <nav class="category-nav">
+      <div class="nav-label">PROJECTS</div>
+      <ul class="category-list" id="categoryList">
+        <li>Software Development</li>
+        <li>Business Analyst/Strategist</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ================= PROJECTS — duplicate .project-card to add more ================= -->
+  <main class="content">
+    <h2>Projects</h2>
+
+    <div class="project-list" id="projectList">
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/autogo-proof.png" alt="AutoGo project">
+        </div>
+        <div class="project-info">
+          <h3>AutoGo</h3>
+          <p class="project-desc">
+            Online Car Dealership Platform that allows users to browse, compare, customize spec and purchase vehicles online also service and maintenance needs.
+          </p>
+          <div class="tags"><span>Android Studio</span><span>Kotlin</span><span>Java</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/n8nMarcoms-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>N8N Veterantech Marketing & Communications Integration System</h3>
+          <p class="project-desc">
+            Building N8N System and Creating streamlined workflow and operational tracker with Rp.0 using Linear integrated with Google App Scripts to track Calendar and Submission.
+          </p>
+          <div class="tags"><span>Google Apps Script</span><span>Linear</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/Simba-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>SIMBA</h3>
+          <p class="project-desc">
+            Enhancing Transparency in MBG Operational by +50%, Creating Detail and User Friendly Information for related entities such as MBG or Schools that receive MBG.
+          </p>
+          <div class="tags"><span>Backend</span><span>Javascript</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/BusinessIntelligenceMBG-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>Makan Bergizi Gratis Dashboard Insight</h3>
+          <p class="project-desc">
+           Extracting Data using Data Engineering skill and converting it into explainable insight enhancing +50% better visualization and information.
+          </p>
+          <div class="tags"><span>Power BI</span><span>Big Data</span><span>Python</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/MiniSOCxSIEM-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>MiniSOC x SIEM Integration</h3>
+          <p class="project-desc">
+           Creating a tracking system to track possible cybersecurity threats in layer 3, and turning data logs into a dashboard with provable insight that consist of time, possible source of the threats, types of attack and risk level.
+          </p>
+          <div class="tags"><span>Linux</span><span>Cybersecurity</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/VeterantechDignition-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>Veterantech Dignition</h3>
+          <p class="project-desc">
+           Working as Front-end Applying  efficient reusable code for Style, Containers, Buttons into the project creating a 29% less code line than before.
+          </p>
+          <div class="tags"><span>Front-end</span><span>Typescript</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/ODOO-PTCMS-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>ODOO PT CMS</h3>
+          <p class="project-desc">
+           Collecting and Analyzing the Business Process Gap, Managing Team and Implementing solution for Business Process Re-engineering via ODOO Modules and ODOO Customization Enhancing the operational process to +40%.
+          </p>
+          <div class="tags"><span>ODOO</span><span>Project Manager</span><span>Business Analyst</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/Veterantech-Compro-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>Veterantech Company Profile</h3>
+          <p class="project-desc">
+           Veterantech Company Profile Website
+          </p>
+          <div class="tags"><span>UI/UX</span><span>Figma</span></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Projects">
+        <div class="project-thumb">
+          <img src="image-proof/Project-Proof/Furnika-Project-BPC-proof.png" alt="Design project">
+        </div>
+        <div class="project-info">
+          <h3>Furnika Project BPC</h3>
+          <p class="project-desc">
+           Furnika Project BPC
+          </p>
+          <div class="tags"><span>Figma</span><span><UI>
+          <UX></UX></span><span>Business Analyst</span></div>
+        </div>
+      </article>
+
+  </main>
+
+</div>
+
+<!-- ================= Small fixed social buttons — edit links ================= -->
+<div class="social-fixed">
+  <a href="https://www.instagram.com/ellodanielle_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+  </a>
+  <a href="mailto:markenz.mdc@gmail.com" aria-label="Email">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20v16H2V4zm2 2v.01L12 12l8-5.99V6H4zm16 2.24-7.4 5.55a1 1 0 0 1-1.2 0L4 8.24V18h16V8.24z"/></svg>
+  </a>
+  <a href="https://www.linkedin.com/in/marcello-chrisworo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97V21h-4V9z"/></svg>
+  </a>
+</div>
+
+<script>
+</script>
+
+</body>
+</html>
